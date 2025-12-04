@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JavaScript Calculator</title>
+</head>
+<body>
+  <h1>JavaScript Calculator with History</h1>
+  <p>Open the browser console to see calculations and history.</p>
+
+  <button onclick="runSampleCalculations()">Run Sample Calculations</button>
+
+  <script src="calculator.js"></script>
+  <script>
+    function runSampleCalculations() {
+      console.clear();
+      console.log('Running sample calculations...');
+      console.log('2 + 3 =', add(2, 3));
+      console.log('9 - 4 =', subtract(9, 4));
+      console.log('6 * 5 =', multiply(6, 5));
+      console.log('12 / 3 =', divide(12, 3));
+      displayHistory();
+    }
+  </script>
+</body>
+</html>
