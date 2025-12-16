@@ -2,25 +2,92 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>JavaScript Calculator</title>
+  <title>Kasio Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Kasio Calculator is a sleek Apple-inspired web calculator with scientific mode, sample calculations, and a full history of your results."
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <h1>JavaScript Calculator with History</h1>
-  <p>Open the browser console to see calculations and history.</p>
+  <!-- Page description outside the calculator -->
+  <main class="page-wrapper">
+    <section class="intro">
+      <h1>Kasio Calculator</h1>
+      <p class="intro-text">
+        Kasio Calculator is a modern web-based calculator with an Apple-style design.
+        Use it for everyday math, toggle scientific functions when you need more power,
+        run sample calculations, and view a full history of everything you calculate.
+      </p>
+    </section>
 
-  <button onclick="runSampleCalculations()">Run Sample Calculations</button>
+    <div class="app-wrapper">
+      <div class="calc-panel">
+        <header class="calc-header">
+          <h2>Calculator</h2>
+
+          <div class="top-controls">
+            <!-- Single button to run a sample -->
+            <button id="run-sample">Run Sample</button>
+
+            <!-- Button to toggle scientific keys -->
+            <button id="toggle-scientific">Scientific</button>
+
+            <!-- Button to toggle history visibility -->
+            <button id="toggle-history">History</button>
+          </div>
+        </header>
+
+        <div class="calc-display" id="display">0</div>
+
+        <!-- Basic calculator keypad -->
+        <div class="calc-keys basic-keys">
+          <button data-action="clear">AC</button>
+          <button data-action="delete">⌫</button>
+          <button data-value="%">%</button>
+          <button data-value="/" class="op">÷</button>
+
+          <button data-value="7">7</button>
+          <button data-value="8">8</button>
+          <button data-value="9">9</button>
+          <button data-value="*" class="op">×</button>
+
+          <button data-value="4">4</button>
+          <button data-value="5">5</button>
+          <button data-value="6">6</button>
+          <button data-value="-" class="op">−</button>
+
+          <button data-value="1">1</button>
+          <button data-value="2">2</button>
+          <button data-value="3">3</button>
+          <button data-value="+" class="op">+</button>
+
+          <button data-value="0" class="zero">0</button>
+          <button data-value=".">.</button>
+          <button data-action="equals" class="equals">=</button>
+        </div>
+
+        <!-- Scientific extra keys (hidden by default, shown via toggle) -->
+        <div class="calc-keys sci-keys hidden">
+          <button data-fn="sin">sin</button>
+          <button data-fn="cos">cos</button>
+          <button data-fn="tan">tan</button>
+          <button data-fn="sqrt">√</button>
+          <button data-fn="pow2">x²</button>
+          <button data-fn="pi">π</button>
+        </div>
+      </div>
+
+      <!-- History panel (hidden until History is toggled) -->
+      <aside class="history-panel hidden" id="history-panel">
+        <h2>History</h2>
+        <ul id="history-list"></ul>
+        <button id="clear-history">Clear History</button>
+      </aside>
+    </div>
+  </main>
 
   <script src="calculator.js"></script>
-  <script>
-    function runSampleCalculations() {
-      console.clear();
-      console.log('Running sample calculations...');
-      console.log('2 + 3 =', add(2, 3));
-      console.log('9 - 4 =', subtract(9, 4));
-      console.log('6 * 5 =', multiply(6, 5));
-      console.log('12 / 3 =', divide(12, 3));
-      displayHistory();
-    }
-  </script>
 </body>
 </html>
